@@ -1,0 +1,15 @@
+.git_push_api.py
+# 本机 SDK 路径，每台机器不一样，不进版本库
+local.properties
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+# 本地出包目录（签名后的测试包，不进版本库）
+测试包/
+.kotlin/
+
+signing.properties
+*.jks
+*.keystore

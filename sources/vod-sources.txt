@@ -1,0 +1,47 @@
+# ================================================================
+# LibreTV TV · 可搜索点播源清单
+# 更新日期：2026-11-23（第二轮实测，复核了 21 个源）
+# 共 20 个源可用，1 个确认关站（p2100）
+#
+# 用法：App 里「我的 → 点播源 → 导入 txt 文件」，选中本文件即可。
+#
+# 写法：名称,接口地址
+#   - # 开头是注释，导入时会跳过
+#   - 只写地址不写名称也可以，名称会自动取域名
+#   - 支持这几种分隔符：英文逗号、中文逗号、竖线 |、等号 =
+# ================================================================
+
+# ---------- 主力（片库大、更新快）----------
+# 暴风：官网帮助页给的主接口是 apibfzy.com（bfzyapi.com 只是备用，旧地址常 502）
+暴风资源,https://apibfzy.com/api.php/provide/vod/
+# 量子：主接口迁到 lzzyapi.com；cj.lziapi.com 只是备用域名（旧清单里写的是备用那个）
+量子资源,https://lzzyapi.com/api.php/provide/vod/
+非凡影视,https://cj.ffzyapi.com/api.php/provide/vod
+光速资源,https://api.guangsuapi.com/api.php/provide/vod
+电影天堂,http://caiji.dyttzyapi.com/api.php/provide/vod
+速播资源,https://subocaiji.com/api.php/provide/vod
+极速资源,https://jszyapi.com/api.php/provide/vod
+新浪资源,http://api.xinlangapi.com/xinlangapi.php/provide/vod
+最大资源,http://api.zuidapi.com/api.php/provide/vod
+巨量资源,https://api.juliang.live/api/provide/vod/
+
+# ---------- 补充（片库略小，多一份命中率）----------
+360资源,https://360zy.com/api.php/provide/vod
+红牛资源,https://www.hongniuzy3.com/api.php/provide/vod
+虎牙资源,https://huyazy.net/api.php/provide/vod
+魔都资源,https://caiji.moduapi.cc/api.php/provide/vod
+天堂资源,https://api.apibdzy.com/api.php/provide/vod
+爱奇艺资源,https://www.iqiyizy.com/api.php/provide/vod
+uku资源,https://api.ukuapi88.com/api.php/provide/vod
+如意资源网,https://www.ryzy1.tv/api.php/provide/vod
+猫眼资源,https://api.maoyanapi.top/api.php/provide/vod
+
+# ---------- 专项 ----------
+# 樱花动漫：站点后缀 yinhuadm.cc → yinhuadm.xyz（其首页有域名变更公告）
+# 只收动漫，搜真人剧搜不到，补番好用
+樱花动漫,https://www.yinhuadm.xyz/api.php/provide/vod/
+
+# ---------------------------------------------------------------
+# 本次确认不可用
+#   p2100   https://p2100.net/api.php/provide/vod   域名已关闭（返回 closed）
+# ---------------------------------------------------------------

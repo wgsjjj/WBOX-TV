@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- 投屏：SSDP 搜索要组播；不拿 MulticastLock，部分机型/盒子收不到设备回包 -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- 开机自启：监听开机广播，开了开关就直接拉起 App 进直播 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
+        投屏中转的前台服务。
+        中转干的是"手机替电视去拉视频流再转发"，必须活着；普通后台服务锁屏一会儿就被清，
+        所以走前台服务 + 常驻通知。33+ 还要 POST_NOTIFICATIONS，否则通知不显示
+        （服务仍然能跑，但用户在后台看不到入口，也没法停止投屏）。
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- WifiLock：不少机型息屏后 WiFi 进省电模式降速率甚至断连，投屏会卡成幻灯片 -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 播放页上下滑调音量：改的是系统媒体音量（和音量键同一路），需要这个普通权限 -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <application
+        android:name=".LibreTVApp"
+        android:largeHeap="true"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.LibreTV">
+
+        <!--
+            方向不再写死在清单里。
+            电视（判定见 DeviceMode）在 MainActivity 里锁横屏，手机锁竖屏，
+            播放页再单独切成横屏 —— 三种需求互相冲突，只能由代码统一调度。
+            清单里写死 landscape 时，手机上装上去永远是横的，没法做竖屏界面。
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            投屏中转服务。
+            stopWithTask=false：用户从最近任务里划掉 App 不算"停止投屏"，
+            电视那边还在放，这时候把中转收掉等于直接给电视断流。
+            foregroundServiceType=dataSync 是 Android 14 的硬要求，
+            不声明会在 startForeground 时抛 MissingForegroundServiceTypeException。
+        -->
+        <service
+            android:name=".cast.CastRelayService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false" />
+
+        <!--
+            开机自启接收器：只认开机广播，收到后由代码判断开关是否打开。
+            exported 必须是 true —— 广播由系统发出，属于跨进程投递。
+        -->
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

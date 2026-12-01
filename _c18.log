@@ -1,0 +1,25 @@
+Starting a Gradle Daemon, 1 incompatible and 9 stopped Daemons could not be reused, use --status for details
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+
+> Task :app:compileDebugKotlin
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderBridge.kt:401:29 Parameter 'i' is never used, could be renamed to _
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderBridge.kt:750:39 Parameter 'timeoutMs' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderBridge.kt:1229:24 Variable 'timedOut' initializer is redundant
+
+BUILD SUCCESSFUL in 46s
+14 actionable tasks: 2 executed, 12 up-to-date

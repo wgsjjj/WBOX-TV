@@ -1,0 +1,18 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // FFmpeg 音频解码扩展(nextlib)托管在 JitPack
+        maven { url 'https://jitpack.io' }
+    }
+}
+rootProject.name = "WBOX-TV"
+include ':app'

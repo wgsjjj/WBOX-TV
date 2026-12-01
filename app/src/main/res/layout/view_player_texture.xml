@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    TextureView 版的播放视图。
+
+    为什么不用默认的 PlayerView（SurfaceView）：
+    SurfaceView 是单独一层 surface，在 Compose 里被滚动/裁剪/Surface 反复
+    attach-detach 时会出现「有声音没画面」，切后台再回来才正常 —— 那是 Surface
+    被重新绑定才显示。TextureView 走普通 view 绘制，跟布局同步，不会有这个问题。
+-->
+<androidx.media3.ui.PlayerView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ltv_player_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:surface_type="texture_view"
+    app:use_controller="false"
+    app:resize_mode="fit"
+    app:shutter_background_color="@android:color/black" />

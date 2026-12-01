@@ -1,0 +1,27 @@
+Starting a Gradle Daemon, 1 incompatible and 10 stopped Daemons could not be reused, use --status for details
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+
+> Task :app:compileDebugKotlin
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/LibreTVApp.kt:306:59 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/LibreTVApp.kt:337:39 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/LibreTVApp.kt:444:58 'create(MediaType?, Long, BufferedSource): ResponseBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderJars.kt:147:49 There is more than one label with such a name in this scope
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderJars.kt:150:82 There is more than one label with such a name in this scope
+
+BUILD SUCCESSFUL in 38s
+14 actionable tasks: 2 executed, 12 up-to-date

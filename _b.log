@@ -1,0 +1,110 @@
+Starting a Gradle Daemon, 1 incompatible and 1 stopped Daemons could not be reused, use --status for details
+> Task :app:buildKotlinToolingMetadata
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:generateReleaseResValues
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:checkReleaseAarMetadata
+> Task :app:packageReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:parseReleaseLocalResources
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:javaPreCompileRelease
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseNativeLibs
+> Task :app:checkReleaseDuplicateClasses
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavutil.so, libmedia3ext.so, libquickjs.so, libswresample.so, libswscale.so.
+
+> Task :app:desugarReleaseFileDependencies
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseAssets
+> Task :app:collectReleaseDependencies
+> Task :app:compressReleaseAssets
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:processReleaseResources
+> Task :app:optimizeReleaseResources
+> Task :app:mergeExtDexRelease
+> Task :app:compileReleaseKotlin
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/github/catvod/crawler/SpiderApi.kt:26:20 Parameter 'local' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/github/catvod/crawler/SpiderApi.kt:39:18 Parameter 'array' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/github/catvod/crawler/SpiderApi.kt:42:18 Parameter 'url' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/github/catvod/crawler/SpiderApi.kt:42:32 Parameter 'json' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/EpgStore.kt:292:63 Unnecessary non-null assertion (!!) on a non-null receiver of type String
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:440:5 Parameter 'focusedBg' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:965:5 Parameter 'neonPhase' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:2421:25 Name shadowed: now
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5023:5 Parameter 'onSwitchTab' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5024:5 Parameter 'onOpenSearch' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5025:5 Parameter 'onOpenHistory' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5026:5 Parameter 'onOpenFavorite' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5027:5 Parameter 'onOpenPush' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5029:5 Parameter 'onOpenFeedback' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5883:92 There is more than one label with such a name in this scope
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5912:67 There is more than one label with such a name in this scope
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:8007:31 'PlaylistAdd: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.PlaylistAdd
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:8384:5 Parameter 'onShowDebug' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:8566:54 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:9688:66 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:9691:66 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:9723:74 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:9728:66 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:10554:98 There is more than one label with such a name in this scope
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/LibreTVApp.kt:275:59 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/LibreTVApp.kt:306:39 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/LibreTVApp.kt:413:58 'create(MediaType?, Long, BufferedSource): ResponseBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/PlayerController.kt:149:25 'shouldStartPlayback(Long, Float, Boolean, Long): Boolean' is deprecated. Deprecated in Java
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/PushServer.kt:541:84 There is more than one label with such a name in this scope
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderBridge.kt:401:29 Parameter 'i' is never used, could be renamed to _
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderBridge.kt:750:39 Parameter 'timeoutMs' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderBridge.kt:1209:24 Variable 'timedOut' initializer is redundant
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderSites.kt:901:17 Variable 'display' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderSubs.kt:226:63 There is more than one label with such a name in this scope
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderSubs.kt:742:57 Elvis operator (?:) always returns the left operand of non-nullable type String
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderWebSniffer.kt:216:43 Parameter 'headers' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhoneHome.kt:102:5 Parameter 'hasSpiderSites' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhoneHome.kt:104:5 Parameter 'onQuickSearch' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhoneHome.kt:767:5 Parameter 'apiUrl' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhoneLive.kt:973:5 Parameter 'extrasRev' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhoneMine.kt:967:67 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhonePlayer.kt:1077:50 'ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhonePlayer.kt:1132:54 'ViewList: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ViewList
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhoneSports.kt:122:5 Parameter 'onPlay' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhoneSports.kt:386:26 Unnecessary safe call on a non-null receiver of type SpiderSite?
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhoneSports.kt:392:9 Variable 'curCat' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhoneSports.kt:744:5 Parameter 'onBackToHome' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PhoneUi.kt:97:46 'ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/phone/PlayerGesture.kt:232:72 'VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.VolumeUp
+
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:processReleaseJavaRes
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:assembleRelease
+
+BUILD SUCCESSFUL in 6m 44s
+46 actionable tasks: 46 executed

@@ -1,0 +1,42 @@
+Starting a Gradle Daemon, 1 incompatible and 11 stopped Daemons could not be reused, use --status for details
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:compileDebugKotlin
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:440:5 Parameter 'focusedBg' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:965:5 Parameter 'neonPhase' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:2421:25 Name shadowed: now
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5023:5 Parameter 'onSwitchTab' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5024:5 Parameter 'onOpenSearch' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5025:5 Parameter 'onOpenHistory' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5026:5 Parameter 'onOpenFavorite' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5027:5 Parameter 'onOpenPush' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5029:5 Parameter 'onOpenFeedback' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5883:92 There is more than one label with such a name in this scope
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:5912:67 There is more than one label with such a name in this scope
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:7911:5 Parameter 'vodCount' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:8009:31 'PlaylistAdd: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.PlaylistAdd
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:8389:5 Parameter 'onShowDebug' is never used
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:8571:54 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:9667:66 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:9670:66 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:9702:74 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:9707:66 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:10541:98 There is more than one label with such a name in this scope
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/HomeScreen.kt:11253:25 Variable 'u' is never used
+
+BUILD SUCCESSFUL in 1m 48s
+14 actionable tasks: 2 executed, 12 up-to-date

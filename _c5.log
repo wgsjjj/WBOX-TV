@@ -1,0 +1,28 @@
+Starting a Gradle Daemon, 1 incompatible and 5 stopped Daemons could not be reused, use --status for details
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+
+> Task :app:compileDebugKotlin
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/LibreTVApp.kt:284:59 'versionCode: Int' is deprecated. Deprecated in Java
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/LibreTVApp.kt:315:39 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/LibreTVApp.kt:422:58 'create(MediaType?, Long, BufferedSource): ResponseBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderJars.kt:136:49 There is more than one label with such a name in this scope
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderJars.kt:139:82 There is more than one label with such a name in this scope
+w: file:///C:/Users/Administrator/WorkBuddy/2026-11-02-09-24-58/WBOX-TV-App/app/src/main/java/com/libretv/tv/data/spider/SpiderSites.kt:882:17 Variable 'display' is never used
+
+BUILD SUCCESSFUL in 53s
+14 actionable tasks: 7 executed, 7 up-to-date

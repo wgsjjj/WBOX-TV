@@ -1,0 +1,120 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # 生成更新日志要在两个 tag 之间取提交，浅克隆拿不到历史
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+
+      - name: Build APK
+        run: gradle assembleRelease --no-daemon
+
+      - name: Sign APK (debug keystore)
+        run: |
+          APKSIGNER="$ANDROID_HOME/build-tools/34.0.0/apksigner"
+          KEYSTORE="$HOME/.android/debug.keystore"
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$KEYSTORE" ]; then
+            keytool -genkeypair -v -keystore "$KEYSTORE" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          $APKSIGNER sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android \
+            --out app/build/outputs/apk/release/LibreTV-native-signed.apk \
+            app/build/outputs/apk/release/app-release-unsigned.apk
+
+      # 产物上传只是备份，Release 由后面的 softprops 直接发布，不依赖它。
+      # 账号级 Actions 存储配额被占满时，这一步不能阻断发版；保留期压到 1 天，
+      # 避免每次构建约 30MB 的 APK 长期堆积再次把配额吃满。
+      - name: Upload APK
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: LibreTV-native-apk
+          path: app/build/outputs/apk/release/LibreTV-native-signed.apk
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Publish Release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          files: app/build/outputs/apk/release/LibreTV-native-signed.apk
+          name: LibreTV 最新版
+          body: |
+            ## LibreTV 最新版
+
+            自动构建的最新包。**这一版到底改了什么，请看对应的 `vX.Y.Z` 发行版** —— 那里的更新说明按版本整理，由提交记录自动生成。
+
+            ### 安装
+            下载下方 `LibreTV-native-signed.apk` 直接安装（Android 5.0 及以上，arm64-v8a / armeabi-v7a）。
+            覆盖安装即可保留片源、收藏和播放历史。
+          draft: false
+          prerelease: false
+
+      - name: Generate release notes
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          PREV=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          {
+            echo "## LibreTV TV ${GITHUB_REF_NAME}"
+            echo ""
+            echo "### 本版改动"
+            echo ""
+            if [ -n "$PREV" ]; then
+              echo "对比 \`$PREV\` → \`${GITHUB_REF_NAME}\`："
+              echo ""
+              git log --pretty=format:"- %s" "$PREV..${GITHUB_REF_NAME}" | grep -v '^\- release: ' || echo "- 无提交说明"
+              echo ""
+              echo ""
+              echo "<details><summary>提交明细</summary>"
+              echo ""
+              echo '```'
+              git log --pretty=format:"%h %ad %s" --date=short "$PREV..${GITHUB_REF_NAME}"
+              echo ""
+              echo '```'
+              echo ""
+              echo "</details>"
+            else
+              echo "- 首个版本"
+            fi
+            echo ""
+            echo "### 安装"
+            echo ""
+            echo "下载下方 \`LibreTV-native-signed.apk\` 直接安装（Android 5.0 及以上，arm64-v8a / armeabi-v7a）。"
+            echo "覆盖安装即可保留片源、收藏和播放历史。"
+          } > release-notes.md
+          echo "----- release-notes.md -----"
+          cat release-notes.md
+
+      - name: Publish Release (versioned)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: app/build/outputs/apk/release/LibreTV-native-signed.apk
+          name: LibreTV TV ${{ github.ref_name }}
+          body_path: release-notes.md
+          draft: false
+          prerelease: false
