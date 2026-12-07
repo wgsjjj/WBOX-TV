@@ -777,6 +777,27 @@ object SpiderSubs {
                 "全部订阅都没拉到（$failed 条失败），已保留原来的 ${cur.size} 个站"
             )
         } else {
+            /*
+             * ===== 把「不属于任何订阅」的站原样带上（2026-12-01 修）=====
+             *
+             * 这里原本是 `val sites = merged.values.toList()` —— 站列表**完全由订阅重建**。
+             * 于是任何没有归属订阅的站都会被这一次刷新悄悄洗掉：
+             * - 老版本 `autoImportOnce` / 手工导入留下的站（`subId` 为空）
+             * - 订阅被删掉、但它的站还在的时候
+             *
+             * 洗掉之后的表现是「刷新了一次全部，源就没了，
+             * `searchable()` 返回空 → 搜什么都搜不到」，用户完全看不出是哪一步弄丢的。
+             *
+             * 现在把这些孤儿站按同样的去重键并回来：它们不是任何订阅的，
+             * 刷新就没有资格删它们。真要删，走 `removeSubSites` / 删订阅。
+             */
+            val ownedIds = subs.map { it.id }.toSet()
+            val orphans = SpiderSites.list(context).filter {
+                it.subId.isBlank() || it.subId !in ownedIds
+            }
+            orphans.forEach { s ->
+                merged.putIfAbsent(s.api + "|" + (s.ext ?: "") + "|" + s.key, s)
+            }
             val sites = merged.values.toList()
             val total = sites.size
             val searchable = sites.count { it.searchable }

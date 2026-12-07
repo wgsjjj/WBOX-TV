@@ -28,6 +28,13 @@ object JsEngine {
 
     /** 引擎是否可用（懒探测，只试一次） */
     fun available(): Boolean {
+        /*
+         * 2026-12-01 实验结论：不是 QuickJS。
+         *
+         * 曾经让这里直接 `return false`（连 libquickjs.so 都不加载），
+         * 结果搜索**照样**在 ART 的 GC 阶段 abort —— 说明崩溃与这个原生库无关。
+         * 所以恢复真实探测，功能不变。
+         */
         probed?.let { return it }
         val ok = runCatching {
             val js = QuickJs.create()

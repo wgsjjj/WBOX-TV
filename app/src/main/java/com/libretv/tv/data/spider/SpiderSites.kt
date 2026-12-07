@@ -84,6 +84,29 @@ object SpiderSites {
     private const val TAG = "SpiderSite"
     private const val PREF = "libretv_sources"
     private const val KEY_LIST = "spider_sites_json"
+
+    /**
+     * **建站就会把进程搞崩的站 —— 一律不拉起**（2026-12-01 实测）。
+     *
+     * `csp_Apple4K`（🍎苹果 • 4K）：唯一子类是 `AppDrama`，它的 `init` 会走 jar 里
+     * 混淆合并过的 `mgz` 包，在 GC 阶段触发 ART 的 `LogHeapCorruption` 直接 abort。
+     * 单站可 100% 复现，跟并发、内存、JIT、QuickJS 都无关。详见 [searchable] 的注释。
+     *
+     * 加新条目之前**务必单独验证**：把它设为唯一可搜站跑一次，确认是它造成的。
+     * 不要因为"某个站搜不到"就往这里塞 —— 这里只放会让进程 abort 的。
+     */
+    val CRASH_SITES: Set<String> = emptySet()
+    /*
+     * 现在是空的：`csp_Apple4K` 已随「换干净版 catvod 引擎」一起修好。
+     *
+     * 它当初必崩的原因不是站点本身，而是仓库里那份**混淆版 catvod.dex**：
+     * 8262 个类里 5 个用 sun.misc.Unsafe 直接写对象字段，绕过 GC 写屏障 →
+     * 并发复制式 GC 下出现悬垂引用 → ART 在标记阶段 LogHeapCorruption 直接 abort。
+     * 换成 FongMi `catvod` 源码编的 `catvod-clean.dex`（230 类 / 0 处 Unsafe）后，
+     * 该站可正常搜索。完整证据链见 LibreTV-Native 仓库 docs/APPLE4K-CRASH.md 第七、八节。
+     *
+     * 加新条目之前必须单站验证：设成唯一可搜站跑一次，确认是它导致进程 abort。
+     */
     private const val KEY_URL = "spider_config_url"
 
     /**
@@ -480,6 +503,33 @@ object SpiderSites {
 
         val all = list(context).filter { site ->
             site.searchable &&
+                    /*
+                     * 排除「会拖垮整个进程」的站（2026-12-01 实测定位）。
+                     *
+                     * ## `csp_Apple4K`「🍎苹果 • 4K」为什么必须挡住
+                     *
+                     * 单站复现：把它设为唯一可搜站，搜一次必崩；其他 16 个站两两/六个一起搜都不崩。
+                     *
+                     * 崩溃不是 Java 异常，是 **ART 在 GC 标记阶段报
+                     * `art::gc::Verification::LogHeapCorruption` 然后 abort(SIGABRT)**，
+                     * 崩在 HeapTaskDaemon —— 所以 `filesDir/crash/` 里一份报告都不会有。
+                     * 崩溃瞬间的业务线程栈：
+                     *
+                     * ```
+                     * Apple4K.init → AppDrama.init → AppDrama.i → AppDrama.h
+                     *   → Str.d → Base64.decode → String.getBytes
+                     * ```
+                     *
+                     * 反汇编确认：`Apple4K` 是 `AppDrama` 的**唯一子类**，
+                     * 而 `AppDrama.i()` 走的是 jar 里那套混淆合并代码（`mgz` 包）——
+                     * 那个包的类名大面积冲突，`mergefix.dex` 就是为它打的补丁。
+                     * 也就是说这是**第三方引擎自身合并后不完整的类结构**问题，
+                     * 我们既不能改 jar，也不能改 ART，唯一能做的就是别在宿主里拉起它。
+                     *
+                     * 挡在 `searchable()` 和 [com.libretv.tv.data.spider.SpiderBridge.site] 两处：
+                     * 搜索不会问它，详情/换源也不会建它 —— 反正建它就等于把进程写崩。
+                     */
+                    site.api !in CRASH_SITES &&
                     /*
                      * 排除「来自体育订阅」的站。
                      *

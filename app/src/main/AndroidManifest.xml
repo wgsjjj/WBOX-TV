@@ -33,6 +33,7 @@
     <application
         android:name=".LibreTVApp"
         android:largeHeap="true"
+        android:vmSafeMode="true"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"

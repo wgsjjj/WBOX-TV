@@ -484,46 +484,89 @@ object VipSub {
      * 调用方的 `SpiderSubs.remove(vipSub.id)` 只负责点播那条，这里管体育那条。
      */
     /**
-     * 确保 VIP 的两条订阅都在，并把名字/地址对齐到当前版本。
+     * 确保 VIP 需要的订阅都在（点播 + 体育），并把名字/地址对齐到当前版本。
      *
      * 幂等：按「地址是否属于内置列表」判断存在性，重复调用不会加出第二份。
      * 老版本留下的「VIP 订阅」/「体育订阅」会被就地改名，不会变成孤儿条目。
      */
     fun ensureSubs(context: Context) {
-        /*
-         * ===== 只补体育那条，**绝不碰点播订阅**（2026-12-01 修复）=====
-         *
-         * 上一版这里会把「地址等于内置点播地址」的订阅改名成「VIP 点播」，
-         * 结果把用户**本来正常的点播订阅**变成了 VIP 条目。而 VIP 条目在
-         * 订阅列表里是隐藏的、也不计入可用点播源 ——
-         * 于是首页提示「需要点播源」、搜索也搜不到 TVBox 站。
-         *
-         * 点播那条本来就是用户自己添加/内置的那份，VIP 只是「解锁」它，
-         * 不需要另建一条、更不能改名。
-         */
         runCatching {
-            val all = SpiderSubs.list(context)
+            /*
+             * ===== 先修名字：把被误改名的「VIP 点播」还原成普通订阅 =====
+             *
+             * 1.0.6 之前这里会把「地址等于内置点播地址」的订阅改名成「VIP 点播」，
+             * 结果把用户**本来正常的点播订阅**变成了 VIP 条目 —— VIP 条目在
+             * 订阅列表里是隐藏的，用户既看不到、也点不动，等于源没了。
+             *
+             * 名字清空即可：界面会退回配置里自己的标题（`sub.title`）。
+             * 放在最前面，下面的存在性判断才认得出这条本来就是点播订阅。
+             */
+            SpiderSubs.list(context).filter { it.name == NAME_VOD }.forEach { sub ->
+                SpiderSubs.rename(context, sub.id, "")
+                SpiderSubs.setEnabled(context, sub.id, true)
+                DebugLog.log(TAG, "已把误改名的「VIP 点播」还原为普通点播订阅")
+            }
+
+            /*
+             * ===== 点播订阅：VIP 的「本体」，缺了必须补回来（2026-12-01 修）=====
+             *
+             * ## 之前的 bug：开 VIP 后搜什么都是空
+             *
+             * 1.0.7 把「改名成 VIP 点播」那段删掉之后，全项目就**没有任何代码
+             * 会创建点播订阅**了（`SpiderSites.autoImportOnce()` 连一个调用点都没有）。
+             *
+             * 而 [`deactivate`] 和 [`dropIfExpired`] 判「是不是 VIP 订阅」用的是
+             * [matchesVip]，判据是「地址 ∈ [candidates]()」—— 而 VIP 的候选就是
+             * `SpiderSites.VOD_CONFIG_URLS`，**和内置点播订阅是同一个地址**。
+             *
+             * 于是这两条路径会把**点播订阅连带它的 27 个站一起删掉**：
+             * - 用户点「停止 VIP」
+             * - 临时密码 30 天到期，启动时 `dropIfExpired` 自动清理
+             *
+             * 之后再输密码开启 VIP，这里原本只补体育那一条 →
+             * `refreshAll` 拿订阅重建站列表 → 只剩 2 个体育站 →
+             * `SpiderSites.searchable()` 又把体育订阅的站排除 → **可搜站 = 0**。
+             * 用户看到的就是「开了 VIP，搜什么都是空的」，首页还提示「需要点播源」。
+             *
+             * ## 为什么补一条而不是「不删」
+             *
+             * 产品语义是「VIP 解锁这 27 个站，停止就收回」。所以停止时删掉是对的，
+             * 缺的是**开启时把它补回来**。地址仍用内置那一份，不新建第二套配置。
+             *
+             * 名字留空：界面显示配置自己的标题（`sub.title`），
+             * 也不会再和 `NAME_VOD` 这个历史名字混起来。
+             */
+            val vodUrl = SpiderSites.VOD_CONFIG_URLS.firstOrNull().orEmpty()
+            if (vodUrl.isNotBlank()) {
+                // 历史镜像地址也算「已有」，交给 alignBuiltinUrls 去升级，不另建一条
+                val hasVod = SpiderSubs.list(context).any {
+                    it.url == vodUrl || it.url in LEGACY_VOD_URLS
+                }
+                if (!hasVod) {
+                    SpiderSubs.add(context, vodUrl, "")
+                    SpiderSubs.list(context).firstOrNull { it.url == vodUrl }?.let {
+                        SpiderSubs.setEnabled(context, it.id, true)
+                    }
+                    DebugLog.log(TAG, "点播订阅缺失，已补回（VIP 的站就在这条上）")
+                }
+            }
+
+            /*
+             * ===== 体育订阅（VIP 附带的那条）=====
+             *
+             * 地址按内置列表取，已有就只在名字为空时补个名字。
+             */
             val sportsUrl = SpiderSites.SPORTS_CONFIG_URLS.firstOrNull().orEmpty()
             if (sportsUrl.isNotBlank()) {
-                val exist = all.firstOrNull { it.url == sportsUrl || it.isSports }
+                val exist = SpiderSubs.list(context)
+                    .firstOrNull { it.url == sportsUrl || it.isSports }
                 if (exist == null) {
                     SpiderSubs.add(context, sportsUrl, NAME_SPORTS)
                 } else if (exist.name.isBlank()) {
                     SpiderSubs.rename(context, exist.id, NAME_SPORTS)
                 }
             }
-            /*
-             * 修复上一版留下的伤害：把被误改名的「VIP 点播」还原成普通订阅。
-             *
-             * 名字清空即可 —— 界面会退回配置里自己的标题（`sub.title`）。
-             * 同时确保它是启用状态，否则用户还是一样看不到源。
-             */
-            all.filter { it.name == NAME_VOD }.forEach { sub ->
-                SpiderSubs.rename(context, sub.id, "")
-                SpiderSubs.setEnabled(context, sub.id, true)
-                DebugLog.log(TAG, "已把误改名的「VIP 点播」还原为普通点播订阅")
-            }
-            DebugLog.log(TAG, "VIP 体育订阅已就绪")
+            DebugLog.log(TAG, "VIP 订阅已就绪（点播 + 体育）")
         }.onFailure {
             DebugLog.log(TAG, "VIP 订阅补齐失败：${it.javaClass.simpleName}: ${it.message}")
         }

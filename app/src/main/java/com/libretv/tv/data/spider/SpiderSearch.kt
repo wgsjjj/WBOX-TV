@@ -80,6 +80,18 @@ object SpiderSearch {
         val sites = SpiderSites.searchable(context).take(maxSites)
         if (sites.isEmpty()) return emptyList()
 
+        /*
+         * 内存轨迹：release 包搜索闪退且没有崩溃报告（进程被系统直接干掉），
+         * 只能靠「边跑边记」把死亡现场的堆用量/线程数留下来。
+         * 详见 [com.libretv.tv.data.MemTrace]。
+         */
+        runCatching {
+            com.libretv.tv.data.MemTrace.begin(
+                context,
+                "TVBox 搜索「$kw」：${sites.size} 个站（并发 6，单站 ${perSiteMs}ms，整轮 ${totalMs}ms）"
+            )
+        }
+
         // 初始快照：全部处于「搜索中」，页面先把分组标题铺出来，
         // 用户能看见「正在问哪几个站」，而不是一片空白
         val snapshot = LinkedHashMap<String, SiteHits>(sites.size)
@@ -169,6 +181,13 @@ object SpiderSearch {
                     DebugLog.d(TAG) {
                         "「$kw」@${site.key} ${hits.items.size} 条 ${cost}ms state=${hits.state}"
                     }
+                    // 每完成一个站记一行：崩了以后最后一行就是「死在第几个站、当时堆多少」
+                    runCatching {
+                        com.libretv.tv.data.MemTrace.step(
+                            "@${site.key} ${hits.items.size} 条 ${cost}ms state=${hits.state}" +
+                                    (hits.error.takeIf { it.isNotBlank() }?.let { " err=$it" } ?: "")
+                        )
+                    }
                     runCatching { channel.send(hits) }
                 }
             }
@@ -206,6 +225,13 @@ object SpiderSearch {
                     "空 ${finalList.count { it.state == SiteHits.STATE_EMPTY }} 个，" +
                     "失败 ${finalList.count { it.state == SiteHits.STATE_FAIL }} 个"
         )
+        runCatching {
+            com.libretv.tv.data.MemTrace.end(
+                "本轮结束：有结果 ${finalList.count { it.hasResult }} / " +
+                        "空 ${finalList.count { it.state == SiteHits.STATE_EMPTY }} / " +
+                        "失败 ${finalList.count { it.state == SiteHits.STATE_FAIL }}"
+            )
+        }
         return finalList
     }
 

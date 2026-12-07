@@ -45,6 +45,19 @@ object SpiderRuntime {
 
     private const val TAG = "Spider"
     private const val ASSET_DEX = "spider/catvod.dex"
+    /*
+     * 干净版 catvod（2026-12-02 新增）。
+     *
+     * 用 FongMi 的 `catvod` 模块源码（分支 fongmi）编译：54 个 java 文件 → 230 个类，
+     * **不含任何 `sun.misc.Unsafe` 引用**，`Spider` 的五个字段、`safeDns()`、
+     * `init(Context,String)` 与旧版逐字一致。
+     *
+     * 它排在 dexPath 最前面：同名的类取这份干净实现，旧 `catvod.dex` 降级为「依赖库兜底」
+     * （guava / sardine / smbj / brotli 等 8000 个类还在里面，我们没重编）。
+     *
+     * 目的：修 `csp_Apple4K` 的堆损坏崩溃 —— 详见 docs/APPLE4K-CRASH.md 第七节。
+     */
+    private const val ASSET_CLEAN = "spider/catvod-clean.dex"
     private const val ASSET_JAR = "spider/spider_666.jar"
     private const val ASSET_FIX = "spider/mergefix.dex"
     private const val KEY_VERSION = "spider_runtime_ver"
@@ -148,6 +161,7 @@ object SpiderRuntime {
         return try {
             val dir = File(context.filesDir, "spider").apply { mkdirs() }
             val dex = copyAsset(context, ASSET_DEX, File(dir, "catvod.dex"))
+            val clean = copyAsset(context, ASSET_CLEAN, File(dir, "catvod-clean.dex"))
             val fix = copyAsset(context, ASSET_FIX, File(dir, "mergefix.dex"))
             val odex = File(dir, "odex").apply { mkdirs() }
 
@@ -164,7 +178,27 @@ object SpiderRuntime {
             // 第一次读列表就会把旧版本残留的 jar 清掉（见 SpiderJars.list 的注释）
             val cfgJars = SpiderJars.list(context).filter { !it.name.startsWith("s_") }
             val bundled = if (cfgJars.isEmpty()) bundledJar(context) else null
-            val dexPath = (listOf(dex) + cfgJars + listOfNotNull(bundled) + listOf(fix))
+            /*
+             * ===== 顺序：catvod.dex 必须排最前（2026-12-01 实测确认）=====
+             *
+             * 曾经怀疑「catvod.dex 的 Spider 有 5 个字段、allspider.jar 里那个一个字段都没有
+             * → 子类字段偏移错位 → 堆损坏」，于是把配置 jar 提到前面试了一次。
+             * **结论是错的，而且装机就崩**：
+             *
+             * ```
+             * NoSuchMethodError: No static method safeDns()Lokhttp3/Dns;
+             *   in class Lcom/github/catvod/crawler/Spider;
+             *   at com.github.catvod.spider.Init$2.run
+             * ```
+             *
+             * 说明 allspider.jar 里那个 0 字段的 `Spider` 只是**残缺的诱饵类**
+             * （合并工程时被打进去的旧壳），jar 里真正的代码（`Init` + 4948 个站点类）
+             * 全是按 catvod.dex 那份「5 字段 + 静态 safeDns()」编译的。
+             * catvod.dex 排第一，两边才是同一世代。
+             *
+             * 所以「字段偏移错位」不是堆损坏的原因 —— 这条线到此排除，别再试了。
+             */
+            val dexPath = (listOf(clean, dex) + cfgJars + listOfNotNull(bundled) + listOf(fix))
                 .joinToString(File.pathSeparator) { it.absolutePath }
             DebugLog.log(
                 TAG,
@@ -712,14 +746,44 @@ object SpiderRuntime {
                 Class.forName(fqn, true, fallback)
             }
             val obj = cls.getDeclaredConstructor().newInstance()
-            // init(Context, String) 定义在基类 Spider 上，getMethod 能拿到继承来的。
-            // 同样传 applicationContext：站实现里不少会把 context 存下来当全局用，
-            // 传 Activity 容易在页面销毁后拿到已失效的引用。
+            /*
+             * ===== init 的签名要跟着基类版本走（2026-12-01）=====
+             *
+             * 两个世代的 `Spider` 基类，init 签名不一样：
+             * - catvod.dex 那版：`init(Context, String)`
+             * - 配置 jar（allspider）那版：`init(String)`，个别站还重载 `init(Context)`
+             *
+             * 现在加载器把配置 jar 排在前面（修字段偏移错位那件事，见 [ensure]），
+             * 基类换成了 `init(String)` 那版 —— 还只试 `init(Context, String)` 的话，
+             * 每个站都会 `NoSuchMethodException`，ext 传不进去，搜索自然全空。
+             *
+             * 所以三个签名依次试，**哪个存在用哪个**。传 applicationContext 而不是
+             * Activity：不少站会把 context 存下来当全局用，Activity 销毁后就是失效引用。
+             */
             val app = context.applicationContext
-            runCatching {
-                cls.getMethod("init", Context::class.java, String::class.java).invoke(obj, app, ext)
-            }.onFailure {
-                DebugLog.log(TAG, "$simple.init 失败：${describe(it)}")
+            val initTries: List<Pair<Array<Class<*>>, Array<Any?>>> = listOf(
+                arrayOf<Class<*>>(Context::class.java, String::class.java) to arrayOf<Any?>(app, ext),
+                arrayOf<Class<*>>(String::class.java) to arrayOf<Any?>(ext),
+                arrayOf<Class<*>>(Context::class.java) to arrayOf<Any?>(app)
+            )
+            var initDone = false
+            var initErr: String? = null
+            for ((types, args) in initTries) {
+                val m = runCatching { cls.getMethod("init", *types) }.getOrNull() ?: continue
+                val r = runCatching { m.invoke(obj, *args) }
+                if (r.isSuccess) {
+                    initDone = true
+                    initErr = null
+                    break
+                }
+                initErr = describe(r.exceptionOrNull() ?: RuntimeException())
+            }
+            if (!initDone) {
+                DebugLog.log(
+                    TAG,
+                    if (initErr != null) "$simple.init 失败：$initErr"
+                    else "$simple 没有可用的 init 签名（不影响建站，可能缺少 ext）"
+                )
             }
             /*
              * 注入基类字段 —— 这一步是照蜂蜜 `qp1.l` 补的：
@@ -741,6 +805,9 @@ object SpiderRuntime {
              *
              * 必须放在 `init()` 之后：`XbJz.init()` 里现场 `new OkHttpClient.Builder()`
              * 并把 client 存进字段（反编译实证），构造完才有东西可补。
+             *
+             * 2026-12-01 排查「搜索崩」时关过一轮：关掉照样崩，
+             * 说明不是它。已恢复 —— 真正的原因是 `csp_Apple4K`，见 `SpiderSites.CRASH_SITES`。
              */
             runCatching { patchHttpClients(obj, simple) }
 

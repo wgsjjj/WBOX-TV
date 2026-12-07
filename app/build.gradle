@@ -11,8 +11,8 @@ android {
         applicationId "com.wbox.tv"
         minSdk 21          // Android 5.0+，覆盖绝大多数电视盒子
         targetSdk 34
-        versionCode 8
-        versionName "1.0.7"
+        versionCode 10
+        versionName "1.0.9"
 
         // 只打包 ARM 架构(机顶盒都是 ARM)，裁掉 x86 解码库
         ndk {

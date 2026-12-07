@@ -986,6 +986,8 @@ object SpiderBridge {
          * 现在统一吃掉并记日志：坏站只会「没有结果」，不会带走整个页面。
          */
         val ctx = requireContext()
+        // 会让进程 abort 的站：搜索不会问它，这里再挡一道，防止详情/换源把它拉起来
+        if (api.substringBefore('#') in SpiderSites.CRASH_SITES) return null
         val ext = runCatching { extOverride ?: SpiderSites.extOf(ctx, api) }.getOrDefault("")
         return runCatching {
             SpiderRuntime.newSite(ctx, api, ext)
